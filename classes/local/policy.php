@@ -188,8 +188,12 @@ class policy {
     public function get_current_prefix(): string {
         if ($this->get_algorithm() === self::ALGORITHM_ARGON2ID) {
             $options = $this->get_argon2_options();
-            return sprintf('$argon2id$v=19$m=%d,t=%d,p=%d$', $options['memory_cost'], $options['time_cost'],
-                $options['threads']);
+            return sprintf(
+                '$argon2id$v=19$m=%d,t=%d,p=%d$',
+                $options['memory_cost'],
+                $options['time_cost'],
+                $options['threads']
+            );
         }
         return sprintf('$2y$%02d$', $this->get_bcrypt_cost());
     }

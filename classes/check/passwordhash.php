@@ -129,7 +129,7 @@ class passwordhash extends check {
             'total' => $count(),
             'current' => $count($current),
             'argon2id' => $count('$argon2id$%', true),
-            // The underscore matches $2a$, $2b$ and $2y$.
+            // Any bcrypt variant (2a, 2b or 2y): the underscore is the LIKE wildcard for one character.
             'bcrypt' => $count('$2_$%', true),
             'sha512' => $count('$6$%'),
         ];

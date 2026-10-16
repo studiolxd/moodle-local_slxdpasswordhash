@@ -114,7 +114,7 @@ class password extends \core\authentication\password {
 
         $target = $this->policy->get_target($password, $fasthash);
         if ($target === null) {
-            // bcrypt is in use and the password is longer than 72 bytes: keep the core hash instead of truncating.
+            // With bcrypt, a password longer than 72 bytes keeps the core hash instead of being truncated.
             return parent::hash($password, $fasthash, $pepperlength);
         }
         return password_hash($password, $target['algo'], $target['options']);

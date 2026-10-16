@@ -85,8 +85,13 @@ final class passwordhash_test extends \advanced_testcase {
         $policy = $manager->get_policy();
 
         // Every account with a current hash.
-        $DB->set_field_select('user', 'password', $manager->hash('Secret-123'),
-            "password <> :notcached", ['notcached' => AUTH_PASSWORD_NOT_CACHED]);
+        $DB->set_field_select(
+            'user',
+            'password',
+            $manager->hash('Secret-123'),
+            "password <> :notcached",
+            ['notcached' => AUTH_PASSWORD_NOT_CACHED]
+        );
         $result = (new passwordhash())->get_result();
         $expected = $policy->is_falling_back() ? result::WARNING : result::OK;
         $this->assertSame($expected, $result->get_status());
@@ -97,8 +102,10 @@ final class passwordhash_test extends \advanced_testcase {
         $result = (new passwordhash())->get_result();
         $expected = $policy->is_falling_back() ? result::WARNING : result::INFO;
         $this->assertSame($expected, $result->get_status());
-        $this->assertStringContainsString(get_string('check_family_sha512', 'local_slxdpasswordhash'),
-            $result->get_details());
+        $this->assertStringContainsString(
+            get_string('check_family_sha512', 'local_slxdpasswordhash'),
+            $result->get_details()
+        );
     }
 
     /**
