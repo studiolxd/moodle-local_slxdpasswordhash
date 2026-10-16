@@ -81,7 +81,7 @@ jobs:
         run: moodle-plugin-ci phplint
 
       - name: PHP Mess Detector
-        continue-on-error: true # Muestra los avisos pero no falla el job (único paso tolerante).
+        continue-on-error: true # Muestra los avisos pero no falla el job.
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpmd
 
@@ -89,7 +89,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpcs --max-warnings 0
 
+      # Tolerante: moodlecheck 1.3.2 (la última versión, sin cambios desde 2024) no entiende los atributos en los
+      # parámetros: mete #[\SensitiveParameter] en el tipo y da «incomplete parameters list» en funciones con el docblock
+      # completo. Le pasa igual al núcleo (core_user::add_password_history, api_token_repository::create_token). Los
+      # atributos se mantienen: evitan que las contraseñas aparezcan en las trazas.
       - name: Moodle PHPDoc Checker
+        continue-on-error: true
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phpdoc --max-warnings 0
 
